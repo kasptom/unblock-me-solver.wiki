@@ -42,8 +42,9 @@ class mruffka:
             pheromones.get(history[i-1], history[i]).add(pheromone_for_ant/len(history))
             i += 1
 
+t = 0
 def odpal_mrowke(ilosc)
-    m = mruffka()
+    m = mruffka(timestamp = t)
     while !m.step():
         pass
     return m
@@ -56,8 +57,7 @@ def odpal_mrowki(ilosc):
 ilosc_prob = ileśtam
 ilosc_mrowek = ileśtam
 def mrowkuj():
-    i = 0
-    while i < ilosc_prob:
+    while t < ilosc_prob:
         result = odpal_mrowki(ilosc_mrowek)
-        i += 1
+        t += 1
     return result
