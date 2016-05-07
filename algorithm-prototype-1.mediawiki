@@ -43,7 +43,7 @@
                 i += 1
 
     t = 0
-    def odpal_mrowke(ilosc)
+    def odpal_mrowke()
         m = mruffka(timestamp = t)
         while !m.step():
             pass
