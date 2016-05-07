@@ -1,7 +1,13 @@
     class Pheromones:
         dict = jakiś_szajs_w_stylu(Map<Pair<GameBoard, GameBoard>, Pheromone>)
         def check(self, timestamp, gb1, gb2):
-            return self.get(gb1, gb2).get(timestamp)
+            p = self.get(gb1, gb2)
+            if p:
+                return p.get(timestamp)
+            else:
+                p = Pheromone(timestamp)
+                self.dict[Pair(gb1, gb2)] = p
+                return p.get(timestamp)
         def get(self, gb1, gb2):
             p1 = self.dict[Pair(gb1, gb2)]
             p2 = self.dict[Pair(gb2, gb1)]
@@ -9,10 +15,6 @@
                 return p1
             elif p2:
                 return p2
-            else:
-                p = Pheromone(timestamp)
-                dict[Pair(gb1, gb2)] = p
-                return p
 
     pheromones = Pheromones()
     initial_state = GameBoard(SimpleGenerator.generate())
@@ -29,7 +31,7 @@
             probabilites = jakiś_szajs_w_stylu(Map<GameBoard, Double>)
             for step in steps:
                 probabilites[step] = pheromones.check(
-                    timestamp, self.current_state, step
+                    self.timestamp, self.current_state, step
                 )
             memory.push(current_state)
             current_state = choose_with_probability(steps, probabilities)
